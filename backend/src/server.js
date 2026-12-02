@@ -6,6 +6,7 @@ import express from "express";
 import connectToDB from "./config/db/connectToDB.js";
 import errorMiddleware from "./middlewares/errorMiddleware.js";
 import authRoutes from "./routes/authRoutes.js";
+import freelancerRoutes from "./routes/freelancerRoutes.js"
 import cookieParser from "cookie-parser"
 
 const app = express();
