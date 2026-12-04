@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import freelancerModel from "../models/Freelancer.js";
 import userModel from "../models/User.js";
 
@@ -33,3 +34,37 @@ async function getFreelancerProfile(req, res) {
 }
 
 export { activeFreelancer, getFreelancerProfile };
+=======
+import freelancerModel from "../models/freelancer.js";
+import userModel from ".../models/User.js"
+async function activeFreelancer(req,res){
+    const{userId,bio,skills,hourlyRate,experience,projects} = req.body;
+    const {profilePic,resume} = req.files;
+    const newFreelancer = new freelancerModel({
+        user:userId,
+        bio,
+        skills,
+        hourlyRate,
+        experience,
+        projects,
+        profilePic,
+        resume,
+    })
+
+    const newFreelancerData = await newFreelancer.save();
+    await userModel,findByAndUpadte(userId,{role:"freelancer"});
+    return res.send({
+        success:true,
+        message: "Freelancer Account Created  SuccessFully",
+        data: newFreelancerData
+    })
+
+}
+async function getFreelancerProfile(req,res) {
+    const freelancerId=req.params.id;
+    const freelancerData = await freelancerModel.findById(freelancerId).populate("user");
+    return res.send({ success: true ,message: "Success", data: freelancerData})
+}
+
+export  {activeFreelancer,getFreelancerProfile};
+>>>>>>> 388278c41405842bda592dfa327c6c1388a679d1
